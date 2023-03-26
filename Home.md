@@ -42,6 +42,44 @@ const mapRef = useRef();
     }}>
 </GoogleMap>
 ```
+### Manage Errors
+```jsx static
+
+import GoogleMap from 'google-map-react';
+import { UserLocatorButton } from 'react-google-maps-user-location';
+...
+
+const mapRef = useRef();
+...
+const manageErrors = (errorCode) => {
+  if (errorCode === 1)
+  {
+    console.log("permission denied")
+  }
+  else if (errorCode === 2)
+  {
+    console.log("position unavailable")
+  }
+  else if (errorCode === 3)
+  {
+    console.log("timeout")
+  }
+}
+
+<GoogleMap
+    bootstrapURLKeys={{ key:YOUR_GOOGLE_MAPS_API_KEY }}
+    defaultCenter={DEFAULT_CENTER}
+    defaultZoom={DEFAULT_ZOOM}
+    yesIWantToUseGoogleMapApiInternals
+    onGoogleApiLoaded={({ map, maps }) => {
+        mapRef.current = map;
+        const controlPosition = document.createElement("div");
+        ReactDOM.render(<UserLocatorButton mapRef={mapRef} maps={maps} onError={manageErrors}/>, controlPosition)
+        map.controls[maps.ControlPosition.RIGHT_TOP].push(controlPosition)
+    }}>
+</GoogleMap>
+```
+
 
 ## Caveats
 ### Required React Version
